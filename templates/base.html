@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopkeeper · {% block title %}{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2a2e;--muted:#66777c;--bg:#f3f5f2;--card:#fff;--line:#dfe5e1;--teal:#0f5c5c;--amber:#e8a317;--red:#b3402f}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Public Sans",sans-serif;color:var(--ink);background:var(--bg);display:flex;min-height:100vh}
+aside{width:210px;background:var(--teal);color:#e6f1ef;padding:28px 18px;flex-shrink:0}
+aside h1{font:700 22px "Bricolage Grotesque",sans-serif;margin:0 0 28px;color:#fff}
+aside a{display:block;color:#cfe3e0;text-decoration:none;padding:9px 12px;border-radius:6px;margin-bottom:4px}
+aside a:hover,aside a.on{background:rgba(255,255,255,.14);color:#fff}
+main{flex:1;padding:32px 40px;min-width:0}
+h2{font:700 28px "Bricolage Grotesque",sans-serif;margin:0 0 20px}
+h3{font:600 16px "Public Sans",sans-serif;margin:0 0 12px}
+.grid{display:grid;gap:16px}.k{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:16px}
+.two{grid-template-columns:2fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px;overflow-x:auto}
+.kpi b{display:block;font:700 30px "Bricolage Grotesque",sans-serif}.kpi span{color:var(--muted)}
+.kpi.warn b{color:var(--red)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:13px}
+.tag{padding:2px 9px;border-radius:99px;font-size:12.5px;background:#e8eeea}
+.paid,.shipped{background:#d6ebe3}.pending{background:#f8e8bd}.cancelled{background:#f2d5cf}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button{background:var(--teal);color:#fff;border-color:var(--teal);cursor:pointer}
+button.ghost{background:#fff;color:var(--red);border-color:var(--line)}
+form.inline{display:inline-flex;gap:6px}input.sm{width:70px}
+.flash{background:#fff7dc;border:1px solid var(--amber);padding:10px 14px;border-radius:6px;margin-bottom:16px}
+.low{color:var(--red);font-weight:600}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media(max-width:800px){body{flex-direction:column}aside{width:100%;display:flex;gap:6px;padding:12px;align-items:center}aside h1{margin:0 12px 0 0}main{padding:20px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside><h1>Shopkeeper</h1>
+<a href="{{ url_for('dashboard') }}" class="{{ 'on' if request.endpoint=='dashboard' }}">Dashboard</a>
+<a href="{{ url_for('orders') }}" class="{{ 'on' if request.endpoint=='orders' }}">Orders</a>
+<a href="{{ url_for('products') }}" class="{{ 'on' if request.endpoint=='products' }}">Products</a></aside>
+<main>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}
+</main>
+</body></html>

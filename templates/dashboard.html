@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block body %}
+<h2>Dashboard</h2>
+<div class="grid k">
+ <div class="card kpi"><b>${{ '%.2f'|format(kpi.revenue) }}</b><span>Revenue, last 30 days</span></div>
+ <div class="card kpi"><b>{{ kpi.orders }}</b><span>Orders</span></div>
+ <div class="card kpi"><b>${{ '%.2f'|format(avg) }}</b><span>Average order</span></div>
+ <div class="card kpi {{ 'warn' if low }}"><b>{{ low|length }}</b><span>Products low on stock</span></div>
+</div>
+<div class="grid two">
+ <div class="card"><h3>Revenue, last 14 days</h3><canvas id="chart" height="110"></canvas></div>
+ <div class="card"><h3>Top products</h3>
+  <table>{% for p in top %}<tr><td>{{ p.name }}</td><td>{{ p.units }} sold</td><td>${{ '%.0f'|format(p.revenue) }}</td></tr>{% endfor %}</table></div>
+</div>
+<div class="grid two">
+ <div class="card"><h3>Recent orders</h3>
+  <table><tr><th>Customer</th><th>Date</th><th>Status</th><th>Total</th></tr>
+  {% for o in recent %}<tr><td>{{ o.customer }}</td><td>{{ o.created[:10] }}</td><td><span class="tag {{ o.status }}">{{ o.status }}</span></td><td>${{ '%.2f'|format(o.total) }}</td></tr>{% endfor %}</table></div>
+ <div class="card"><h3>Restock soon</h3>
+  {% for p in low %}<p><span class="low">{{ p.stock }} left</span> · {{ p.name }}</p>{% else %}<p>All products are well stocked.</p>{% endfor %}</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+new Chart(document.getElementById('chart'),{type:'bar',
+ data:{labels:{{ labels|tojson }},datasets:[{data:{{ values|tojson }},backgroundColor:'#0f5c5c',borderRadius:3}]},
+ options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#e6ebe8'}},x:{grid:{display:false}}}}});
+</script>
+{% endblock %}

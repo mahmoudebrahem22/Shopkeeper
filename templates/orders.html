@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Orders{% endblock %}
+{% block body %}
+<h2>Orders</h2>
+<div class="card"><h3>New order</h3>
+<form method="post" class="inline" style="flex-wrap:wrap">
+ <input name="customer" placeholder="Customer name" required>
+ <select name="product_id">{% for p in products %}<option value="{{ p.id }}">{{ p.name }} ({{ p.stock }} in stock)</option>{% endfor %}</select>
+ <input name="qty" type="number" min="1" value="1" class="sm"><button>Create order</button></form></div>
+<div class="card">
+<form method="get" class="inline" style="margin-bottom:12px"><select name="status" onchange="this.form.submit()">
+ <option value="">All statuses</option>{% for s in statuses %}<option {{ 'selected' if s==current }}>{{ s }}</option>{% endfor %}</select></form>
+<table><tr><th>#</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.customer }}</td><td>{{ o.created.replace('T',' ') }}</td><td>{{ o['items'] }}</td><td>${{ '%.2f'|format(o.total) }}</td>
+ <td><form method="post" action="{{ url_for('set_status', oid=o.id) }}"><select name="status" class="tag {{ o.status }}" onchange="this.form.submit()">
+  {% for s in statuses %}<option {{ 'selected' if s==o.status }}>{{ s }}</option>{% endfor %}</select></form></td></tr>{% endfor %}
+</table></div>
+{% endblock %}

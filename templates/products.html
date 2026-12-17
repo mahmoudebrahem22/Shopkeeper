@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Products{% endblock %}
+{% block body %}
+<h2>Products</h2>
+<div class="card"><h3>Add a product</h3>
+<form method="post" class="inline" style="flex-wrap:wrap">
+ <input name="name" placeholder="Name" required><input name="category" placeholder="Category">
+ <input name="price" type="number" step="0.01" min="0" placeholder="Price" required class="sm">
+ <input name="stock" type="number" min="0" placeholder="Stock" required class="sm"><button>Add product</button></form></div>
+<div class="card"><table><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.category }}</td><td>${{ '%.2f'|format(p.price) }}</td>
+ <td><form class="inline" method="post" action="{{ url_for('set_stock', pid=p.id) }}">
+  <input class="sm {{ 'low' if p.stock<=low }}" name="stock" type="number" min="0" value="{{ p.stock }}"><button>Save</button></form></td>
+ <td><form method="post" action="{{ url_for('delete_product', pid=p.id) }}" onsubmit="return confirm('Delete {{ p.name }}?')"><button class="ghost">Delete</button></form></td></tr>{% endfor %}
+</table></div>
+{% endblock %}
